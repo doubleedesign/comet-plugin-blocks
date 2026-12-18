@@ -4,7 +4,7 @@
 
 /**
  * Customisations for the block editor interface broadly
- * (not individual block rendering or attributes)
+ * (not individual blocks)
  */
 
 wp.domReady(() => {
@@ -54,19 +54,13 @@ wp.domReady(() => {
 				// Make sure the active editor matches the current field
 				if (editor?.acf?.cid === field?.cid) {
 					// Set TinyMCE body attributes based on the block attributes
-					editor.getBody()?.setAttribute('data-color-theme', attributes?.colorTheme);
-					editor.getBody()?.setAttribute('data-background', attributes?.backgroundColor);
+					if (attributes?.colorTheme) {
+						editor.getBody().setAttribute('data-color-theme', attributes.colorTheme);
+					}
+					if (attributes?.backgroundColor) {
+						editor.getBody().setAttribute('data-background', attributes.backgroundColor);
+					}
 				}
-			}
-		}
-	});
-
-	acf.addAction('remount', function (field) {
-		const fieldContainer = document.querySelector('.acf-modal-block-form-container');
-		if(fieldContainer) {
-			const activeBlock = select('core/block-editor').getSelectedBlock();
-			if(activeBlock) {
-				fieldContainer.setAttribute('data-block-name', activeBlock.name);
 			}
 		}
 	});
