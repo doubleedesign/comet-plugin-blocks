@@ -29,7 +29,7 @@ wp.domReady(() => {
 
 	// Use new API version for third-party blocks so that all blocks can use the new iframe-based editor experience
 	wp.hooks.addFilter('blocks.registerBlockType', 'comet/use-new-block-api', (settings, name) => {
-		supportedBlocks = [];
+		const supportedBlocks = [];
 		if (supportedBlocks.includes(name)) {
 			return {
 				...settings,
