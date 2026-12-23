@@ -96,7 +96,7 @@ class ThemeStyle {
         $authorName = $themeData->get('Author');
         $authorUrl = $themeData->get('AuthorURI');
         $siteName = get_bloginfo('name');
-        $startYear = 2025; // TODO: Make this configurable via a filter
+	    $startYear = apply_filters('comet_canvas_footer_copyright_start_year', date('Y'));
         $endYear = date('Y');
 
         // Set some defaults that require use of WordPress functions to define (thus not putting them directly in the Config class)
