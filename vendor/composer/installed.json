@@ -172,12 +172,12 @@
         },
         {
             "name": "doubleedesign/comet-components-core",
-            "version": "0.9.1",
-            "version_normalized": "0.9.1.0",
+            "version": "0.9.3",
+            "version_normalized": "0.9.3.0",
             "dist": {
                 "type": "path",
                 "url": "../core",
-                "reference": "af2cfe3b861bca5af4eca09e698560eff6be0d1b"
+                "reference": "82cd863faadb038885a8ba1e17e7eb84196c79a7"
             },
             "require": {
                 "ext-intl": "*",

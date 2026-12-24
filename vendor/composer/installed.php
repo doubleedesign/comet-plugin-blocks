@@ -1,8 +1,8 @@
 <?php return array(
     'root' => array(
         'name' => 'doubleedesign/comet-plugin',
-        'pretty_version' => '0.9.1',
-        'version' => '0.9.1.0',
+        'pretty_version' => '0.9.3',
+        'version' => '0.9.3.0',
         'reference' => null,
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
@@ -29,17 +29,17 @@
             'dev_requirement' => false,
         ),
         'doubleedesign/comet-components-core' => array(
-            'pretty_version' => '0.9.1',
-            'version' => '0.9.1.0',
-            'reference' => 'af2cfe3b861bca5af4eca09e698560eff6be0d1b',
+            'pretty_version' => '0.9.3',
+            'version' => '0.9.3.0',
+            'reference' => '82cd863faadb038885a8ba1e17e7eb84196c79a7',
             'type' => 'library',
             'install_path' => __DIR__ . '/../doubleedesign/comet-components-core',
             'aliases' => array(),
             'dev_requirement' => false,
         ),
         'doubleedesign/comet-plugin' => array(
-            'pretty_version' => '0.9.1',
-            'version' => '0.9.1.0',
+            'pretty_version' => '0.9.3',
+            'version' => '0.9.3.0',
             'reference' => null,
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
