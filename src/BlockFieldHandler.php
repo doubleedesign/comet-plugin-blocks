@@ -13,7 +13,7 @@ class BlockFieldHandler {
         wp_enqueue_script(
             'comet-blocks-custom-controls',
             "$pluginDir/editor/CustomControls.dist.js",
-            ['wp-blocks', 'wp-element', 'wp-editor', 'comet-block-registry'],
+            ['react-jsx-runtime', 'wp-blocks', 'wp-element', 'wp-editor', 'comet-block-registry'],
             COMET_VERSION,
             true
         );

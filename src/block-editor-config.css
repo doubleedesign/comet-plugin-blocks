@@ -131,7 +131,7 @@
   justify-content: flex-start !important;
   flex-direction: row !important;
   align-items: flex-end !important;
-  flex-wrap: wrap;
+  flex-wrap: wrap !important;
   gap: 0.5rem !important;
 }
 
@@ -170,6 +170,7 @@
 
 .comet-color-palette__picker .components-circular-option-picker__clear {
   font-family: var(--font-family-system);
+  border: 0;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option-group {
@@ -193,7 +194,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=primary-secondary][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="primary on secondary"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="primary on secondary"] {
@@ -205,7 +206,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=primary-accent][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="primary on accent"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="primary on accent"] {
@@ -217,7 +218,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=primary-light][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="primary on light"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="primary on light"] {
@@ -229,7 +230,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=primary-dark][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="primary on dark"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="primary on dark"] {
@@ -241,7 +242,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=primary-white][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="primary on white"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="primary on white"] {
@@ -253,7 +254,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=primary-black][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="primary on black"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="primary on black"] {
@@ -265,7 +266,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=primary-info][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="primary on info"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="primary on info"] {
@@ -277,7 +278,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=primary-success][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="primary on success"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="primary on success"] {
@@ -289,7 +290,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=primary-warning][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="primary on warning"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="primary on warning"] {
@@ -301,7 +302,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=primary-error][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="primary on error"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="primary on error"] {
@@ -309,7 +310,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=Primary][aria-pressed=true] + svg {
-  fill: contrast-color(var(--color-primary)) !important;
+  stroke: contrast-color(var(--color-primary)) !important;
   text-shadow: 0 0 1px black;
 }
 
@@ -318,7 +319,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=secondary-primary][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="secondary on primary"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="secondary on primary"] {
@@ -330,7 +331,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=secondary-accent][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="secondary on accent"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="secondary on accent"] {
@@ -342,7 +343,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=secondary-light][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="secondary on light"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="secondary on light"] {
@@ -354,7 +355,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=secondary-dark][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="secondary on dark"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="secondary on dark"] {
@@ -366,7 +367,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=secondary-white][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="secondary on white"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="secondary on white"] {
@@ -378,7 +379,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=secondary-black][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="secondary on black"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="secondary on black"] {
@@ -390,7 +391,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=secondary-info][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="secondary on info"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="secondary on info"] {
@@ -402,7 +403,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=secondary-success][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="secondary on success"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="secondary on success"] {
@@ -414,7 +415,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=secondary-warning][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="secondary on warning"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="secondary on warning"] {
@@ -426,7 +427,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=secondary-error][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="secondary on error"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="secondary on error"] {
@@ -434,7 +435,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=Secondary][aria-pressed=true] + svg {
-  fill: contrast-color(var(--color-secondary)) !important;
+  stroke: contrast-color(var(--color-secondary)) !important;
   text-shadow: 0 0 1px black;
 }
 
@@ -443,7 +444,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=accent-primary][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="accent on primary"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="accent on primary"] {
@@ -455,7 +456,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=accent-secondary][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="accent on secondary"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="accent on secondary"] {
@@ -467,7 +468,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=accent-light][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="accent on light"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="accent on light"] {
@@ -479,7 +480,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=accent-dark][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="accent on dark"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="accent on dark"] {
@@ -491,7 +492,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=accent-white][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="accent on white"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="accent on white"] {
@@ -503,7 +504,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=accent-black][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="accent on black"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="accent on black"] {
@@ -515,7 +516,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=accent-info][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="accent on info"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="accent on info"] {
@@ -527,7 +528,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=accent-success][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="accent on success"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="accent on success"] {
@@ -539,7 +540,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=accent-warning][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="accent on warning"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="accent on warning"] {
@@ -551,7 +552,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=accent-error][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="accent on error"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="accent on error"] {
@@ -559,7 +560,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=Accent][aria-pressed=true] + svg {
-  fill: contrast-color(var(--color-accent)) !important;
+  stroke: contrast-color(var(--color-accent)) !important;
   text-shadow: 0 0 1px black;
 }
 
@@ -568,7 +569,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=light-primary][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="light on primary"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="light on primary"] {
@@ -580,7 +581,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=light-secondary][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="light on secondary"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="light on secondary"] {
@@ -592,7 +593,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=light-accent][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="light on accent"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="light on accent"] {
@@ -604,7 +605,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=light-dark][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="light on dark"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="light on dark"] {
@@ -616,7 +617,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=light-white][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="light on white"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="light on white"] {
@@ -628,7 +629,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=light-black][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="light on black"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="light on black"] {
@@ -640,7 +641,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=light-info][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="light on info"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="light on info"] {
@@ -652,7 +653,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=light-success][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="light on success"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="light on success"] {
@@ -664,7 +665,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=light-warning][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="light on warning"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="light on warning"] {
@@ -676,7 +677,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=light-error][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="light on error"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="light on error"] {
@@ -684,7 +685,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=Light][aria-pressed=true] + svg {
-  fill: contrast-color(var(--color-light)) !important;
+  stroke: contrast-color(var(--color-light)) !important;
   text-shadow: 0 0 1px black;
 }
 
@@ -693,7 +694,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=dark-primary][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="dark on primary"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="dark on primary"] {
@@ -705,7 +706,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=dark-secondary][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="dark on secondary"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="dark on secondary"] {
@@ -717,7 +718,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=dark-accent][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="dark on accent"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="dark on accent"] {
@@ -729,7 +730,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=dark-light][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="dark on light"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="dark on light"] {
@@ -741,7 +742,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=dark-white][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="dark on white"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="dark on white"] {
@@ -753,7 +754,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=dark-black][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="dark on black"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="dark on black"] {
@@ -765,7 +766,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=dark-info][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="dark on info"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="dark on info"] {
@@ -777,7 +778,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=dark-success][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="dark on success"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="dark on success"] {
@@ -789,7 +790,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=dark-warning][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="dark on warning"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="dark on warning"] {
@@ -801,7 +802,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=dark-error][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="dark on error"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="dark on error"] {
@@ -809,7 +810,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=Dark][aria-pressed=true] + svg {
-  fill: contrast-color(var(--color-dark)) !important;
+  stroke: contrast-color(var(--color-dark)) !important;
   text-shadow: 0 0 1px black;
 }
 
@@ -818,7 +819,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=white-primary][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="white on primary"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="white on primary"] {
@@ -830,7 +831,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=white-secondary][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="white on secondary"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="white on secondary"] {
@@ -842,7 +843,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=white-accent][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="white on accent"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="white on accent"] {
@@ -854,7 +855,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=white-light][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="white on light"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="white on light"] {
@@ -866,7 +867,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=white-dark][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="white on dark"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="white on dark"] {
@@ -878,7 +879,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=white-black][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="white on black"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="white on black"] {
@@ -890,7 +891,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=white-info][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="white on info"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="white on info"] {
@@ -902,7 +903,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=white-success][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="white on success"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="white on success"] {
@@ -914,7 +915,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=white-warning][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="white on warning"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="white on warning"] {
@@ -926,7 +927,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=white-error][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="white on error"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="white on error"] {
@@ -934,7 +935,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=White][aria-pressed=true] + svg {
-  fill: contrast-color(var(--color-white)) !important;
+  stroke: contrast-color(var(--color-white)) !important;
   text-shadow: 0 0 1px black;
 }
 
@@ -943,7 +944,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=black-primary][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="black on primary"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="black on primary"] {
@@ -955,7 +956,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=black-secondary][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="black on secondary"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="black on secondary"] {
@@ -967,7 +968,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=black-accent][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="black on accent"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="black on accent"] {
@@ -979,7 +980,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=black-light][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="black on light"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="black on light"] {
@@ -991,7 +992,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=black-dark][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="black on dark"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="black on dark"] {
@@ -1003,7 +1004,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=black-white][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="black on white"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="black on white"] {
@@ -1015,7 +1016,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=black-info][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="black on info"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="black on info"] {
@@ -1027,7 +1028,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=black-success][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="black on success"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="black on success"] {
@@ -1039,7 +1040,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=black-warning][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="black on warning"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="black on warning"] {
@@ -1051,7 +1052,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=black-error][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="black on error"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="black on error"] {
@@ -1059,7 +1060,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=Black][aria-pressed=true] + svg {
-  fill: contrast-color(var(--color-black)) !important;
+  stroke: contrast-color(var(--color-black)) !important;
   text-shadow: 0 0 1px black;
 }
 
@@ -1068,7 +1069,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=info-primary][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="info on primary"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="info on primary"] {
@@ -1080,7 +1081,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=info-secondary][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="info on secondary"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="info on secondary"] {
@@ -1092,7 +1093,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=info-accent][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="info on accent"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="info on accent"] {
@@ -1104,7 +1105,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=info-light][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="info on light"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="info on light"] {
@@ -1116,7 +1117,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=info-dark][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="info on dark"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="info on dark"] {
@@ -1128,7 +1129,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=info-white][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="info on white"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="info on white"] {
@@ -1140,7 +1141,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=info-black][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="info on black"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="info on black"] {
@@ -1152,7 +1153,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=info-success][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="info on success"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="info on success"] {
@@ -1164,7 +1165,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=info-warning][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="info on warning"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="info on warning"] {
@@ -1176,7 +1177,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=info-error][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="info on error"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="info on error"] {
@@ -1184,7 +1185,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=Info][aria-pressed=true] + svg {
-  fill: contrast-color(var(--color-info)) !important;
+  stroke: contrast-color(var(--color-info)) !important;
   text-shadow: 0 0 1px black;
 }
 
@@ -1193,7 +1194,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=success-primary][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="success on primary"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="success on primary"] {
@@ -1205,7 +1206,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=success-secondary][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="success on secondary"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="success on secondary"] {
@@ -1217,7 +1218,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=success-accent][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="success on accent"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="success on accent"] {
@@ -1229,7 +1230,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=success-light][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="success on light"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="success on light"] {
@@ -1241,7 +1242,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=success-dark][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="success on dark"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="success on dark"] {
@@ -1253,7 +1254,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=success-white][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="success on white"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="success on white"] {
@@ -1265,7 +1266,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=success-black][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="success on black"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="success on black"] {
@@ -1277,7 +1278,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=success-info][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="success on info"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="success on info"] {
@@ -1289,7 +1290,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=success-warning][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="success on warning"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="success on warning"] {
@@ -1301,7 +1302,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=success-error][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="success on error"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="success on error"] {
@@ -1309,7 +1310,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=Success][aria-pressed=true] + svg {
-  fill: contrast-color(var(--color-success)) !important;
+  stroke: contrast-color(var(--color-success)) !important;
   text-shadow: 0 0 1px black;
 }
 
@@ -1318,7 +1319,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=warning-primary][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="warning on primary"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="warning on primary"] {
@@ -1330,7 +1331,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=warning-secondary][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="warning on secondary"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="warning on secondary"] {
@@ -1342,7 +1343,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=warning-accent][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="warning on accent"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="warning on accent"] {
@@ -1354,7 +1355,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=warning-light][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="warning on light"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="warning on light"] {
@@ -1366,7 +1367,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=warning-dark][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="warning on dark"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="warning on dark"] {
@@ -1378,7 +1379,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=warning-white][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="warning on white"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="warning on white"] {
@@ -1390,7 +1391,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=warning-black][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="warning on black"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="warning on black"] {
@@ -1402,7 +1403,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=warning-info][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="warning on info"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="warning on info"] {
@@ -1414,7 +1415,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=warning-success][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="warning on success"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="warning on success"] {
@@ -1426,7 +1427,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=warning-error][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="warning on error"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="warning on error"] {
@@ -1434,7 +1435,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=Warning][aria-pressed=true] + svg {
-  fill: contrast-color(var(--color-warning)) !important;
+  stroke: contrast-color(var(--color-warning)) !important;
   text-shadow: 0 0 1px black;
 }
 
@@ -1443,7 +1444,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=error-primary][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="error on primary"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="error on primary"] {
@@ -1455,7 +1456,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=error-secondary][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="error on secondary"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="error on secondary"] {
@@ -1467,7 +1468,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=error-accent][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="error on accent"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="error on accent"] {
@@ -1479,7 +1480,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=error-light][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="error on light"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="error on light"] {
@@ -1491,7 +1492,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=error-dark][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="error on dark"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="error on dark"] {
@@ -1503,7 +1504,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=error-white][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="error on white"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="error on white"] {
@@ -1515,7 +1516,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=error-black][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="error on black"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="error on black"] {
@@ -1527,7 +1528,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=error-info][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="error on info"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="error on info"] {
@@ -1539,7 +1540,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=error-success][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="error on success"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="error on success"] {
@@ -1551,7 +1552,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=error-warning][aria-pressed=true] + svg, .comet-color-palette__picker .components-circular-option-picker__option[aria-label="error on warning"][aria-pressed=true] + svg {
-  fill: gray;
+  stroke: gray;
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label="error on warning"] {
@@ -1559,7 +1560,7 @@
 }
 
 .comet-color-palette__picker .components-circular-option-picker__option[aria-label=Error][aria-pressed=true] + svg {
-  fill: contrast-color(var(--color-error)) !important;
+  stroke: contrast-color(var(--color-error)) !important;
   text-shadow: 0 0 1px black;
 }
 
@@ -1587,7 +1588,18 @@
 }
 
 .comet-field-tooltip {
-  display: contents;
+  position: relative;
+  z-index: 200;
+}
+
+.comet-field-tooltip button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  cursor: help;
+  display: flex;
+  align-items: center;
+  padding: 0.25rem;
 }
 
 .comet-field-tooltip svg {
@@ -1595,6 +1607,110 @@
   height: auto;
 }
 
+.comet-field-tooltip [role=tooltip] {
+  background: var(--wp-components-color-gray-800, #1e1e1e);
+  color: white;
+  width: max-content;
+  max-width: 200px;
+  text-transform: none;
+  font-weight: var(--font-weight-normal, 400);
+  border-radius: var(--input-border-radius);
+  transform: translateY(-0.5rem);
+}
+
+.comet-field-tooltip [role=tooltip] [class$=__arrow] svg path {
+  fill: var(--wp-components-color-gray-800, #1e1e1e);
+}
+
+.comet-field-tooltip [role=tooltip] [class$=__surface] {
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.comet-field-tooltip [role=tooltip] [class$=__surface] p {
+  line-height: 1.25 !important;
+}
+
+@layer comet-gutenberg-controls {
+  .components-toggle-control__label {
+    font-size: var(--input-font-size) !important;
+    display: flex !important;
+    align-items: center;
+  }
+  .components-toggle-control .components-base-control__field > div {
+    display: flex !important;
+    align-items: center !important;
+  }
+  .components-form-toggle {
+    height: 1.25rem !important;
+    width: 2.75rem !important;
+  }
+  .components-form-toggle__labels {
+    display: none;
+  }
+  .components-form-toggle__track {
+    border: 0 !important;
+    background: var(--wp-components-color-gray-400) !important;
+    width: 100% !important;
+    height: 100% !important;
+    transition: background 0.5s ease-in-out !important;
+    border-radius: 0.75rem !important;
+  }
+  .components-form-toggle__input:checked ~ .components-form-toggle__track {
+    background: var(--wp-components-color-success) !important;
+  }
+  .components-form-toggle__thumb {
+    background: white !important;
+    border: 2px solid var(--wp-components-color-gray-400) !important;
+    border-radius: 0.75rem !important;
+    height: 100% !important;
+    width: 60% !important;
+    transform: translateX(0%) !important;
+    inset: 0 0 0 0 !important;
+    transition: transform 0.2s linear !important;
+  }
+  .components-form-toggle__input:checked ~ .components-form-toggle__thumb {
+    transform: translateX(65%) !important;
+    border-color: var(--wp-components-color-success) !important;
+  }
+}
+@layer comet-gutenberg-controls {
+  .components-toggle-group-control {
+    transition: border 0.2s ease-in-out;
+    border: 1px solid var(--wp-components-color-gray-600) !important;
+    border-radius: var(--input-border-radius) !important;
+    padding: 3px !important;
+  }
+  .components-toggle-group-control:before {
+    background: var(--wp-components-color-gray-900) !important;
+    height: 34px !important;
+    top: 2px !important;
+    bottom: 2px !important;
+    border: 0 !important;
+    border-radius: var(--input-border-radius) !important;
+  }
+  .components-toggle-group-control:hover, .components-toggle-group-control:focus-within {
+    border-color: var(--wp-components-color-gray-700);
+  }
+  .components-toggle-group-control-option-base {
+    transition: all 0.2s linear !important;
+    background: white;
+  }
+  .components-toggle-group-control-option-base svg {
+    width: 1.5rem !important;
+    height: auto !important;
+  }
+  .components-toggle-group-control-option-base[aria-checked=true] {
+    color: white !important;
+  }
+  .components-toggle-group-control-option-base[aria-checked=true] svg {
+    fill: white;
+  }
+  .components-toggle-group-control-option-base:not([aria-checked=true]):hover, .components-toggle-group-control-option-base:not([aria-checked=true]):focus {
+    background: var(--wp-components-color-gray-200) !important;
+  }
+}
 /**
  * Colors
  */
@@ -1606,6 +1722,7 @@
     --label-font-size: 0.7rem;
     --input-font-size: 0.85rem;
     --caption-font-size: 0.75rem;
+    --input-border-radius: 0.125rem;
     --wp-components-color-gray-900: #1e1e1e;
     --wp-components-color-gray-800: #2f2f2f;
     --wp-components-color-gray-700: #757575;
@@ -1614,6 +1731,9 @@
     --wp-components-color-gray-300: #ddd;
     --wp-components-color-gray-200: #e0e0e0;
     --wp-components-color-gray-100: #f0f0f0;
+    --wp-components-color-success: #4ab866;
+    --wp-components-color-warning: #f0b849;
+    --wp-components-color-danger: #cc1818;
     --wp-components-color-background: white;
   }
   .block-editor-block-card__title {
@@ -1651,8 +1771,7 @@
   }
   .components-base-control__label,
   .components-select-control__label,
-  .components-input-control__label,
-  .components-toggle-control__label {
+  .components-input-control__label {
     margin-block: 0 !important;
     display: flex !important;
     align-items: center;
@@ -1662,30 +1781,25 @@
   }
   .components-base-control__input,
   .components-select-control__input,
-  .components-input-control__input,
-  .components-toggle-control__input {
+  .components-input-control__input {
     font-size: var(--input-font-size) !important;
   }
   .components-base-control .components-base-control,
   .components-base-control .components-select-control,
   .components-base-control .components-input-control,
-  .components-base-control .components-toggle-control,
   .components-select-control .components-base-control,
   .components-select-control .components-select-control,
   .components-select-control .components-input-control,
-  .components-select-control .components-toggle-control,
   .components-input-control .components-base-control,
   .components-input-control .components-select-control,
-  .components-input-control .components-input-control,
-  .components-input-control .components-toggle-control,
-  .components-toggle-control .components-base-control,
-  .components-toggle-control .components-select-control,
-  .components-toggle-control .components-input-control,
-  .components-toggle-control .components-toggle-control {
+  .components-input-control .components-input-control {
     margin-block: 0 !important;
   }
   .components-base-control {
     margin-block: 0.75rem;
+  }
+  .components-panel__body-title + .components-base-control {
+    margin-block-start: 0;
   }
   .components-base-control__field {
     margin-block: 0;
@@ -1694,41 +1808,6 @@
     line-height: 1.3;
     margin-block-start: 2px !important;
     margin-block-end: 0;
-  }
-  .components-toggle-control__label {
-    font-size: var(--input-font-size) !important;
-  }
-  .components-toggle-group-control {
-    transition: border 0.2s ease-in-out;
-    border: 1px solid var(--wp-components-color-gray-600, #949494) !important;
-    padding: 3px !important;
-  }
-  .components-toggle-group-control:before {
-    background: var(--wp-components-color-gray-900, #1e1e1e) !important;
-    height: 34px !important;
-    top: 2px !important;
-    bottom: 2px !important;
-    border: 0 !important;
-  }
-  .components-toggle-group-control:hover, .components-toggle-group-control:focus-within {
-    border-color: var(--wp-components-color-gray-700, #757575);
-  }
-  .components-toggle-group-control-option-base {
-    transition: all 0.2s linear !important;
-    background: white;
-  }
-  .components-toggle-group-control-option-base svg {
-    width: 1.5rem;
-    height: auto;
-  }
-  .components-toggle-group-control-option-base[aria-checked=true] {
-    color: white !important;
-  }
-  .components-toggle-group-control-option-base[aria-checked=true] svg {
-    fill: white;
-  }
-  .components-toggle-group-control-option-base:not([aria-checked=true]):hover, .components-toggle-group-control-option-base:not([aria-checked=true]):focus {
-    background: var(--wp-components-color-gray-200, #e0e0e0) !important;
   }
   .components-input-base {
     gap: 0 !important;

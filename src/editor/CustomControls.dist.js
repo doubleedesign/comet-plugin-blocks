@@ -1,33 +1,17 @@
 const {
-  Button: Button$1,
-  Tooltip
-} = wp.components;
+  useState: useState$3
+} = wp.element;
 const FieldTooltip = ({
   tooltip
 }) => {
+  const [container, setContainer] = useState$3(null);
   if (!tooltip) {
     return null;
   }
   return wp.element.createElement("span", {
-    className: "comet-field-tooltip"
-  }, wp.element.createElement(Tooltip, {
-    text: wp.element.createElement("span", {
-      style: {
-        display: 'block',
-        maxWidth: '200px'
-      }
-    }, tooltip)
-  }, wp.element.createElement(Button$1, {
-    size: "small",
-    icon: wp.element.createElement("svg", {
-      viewBox: "0 0 24 24",
-      xmlns: "http://www.w3.org/2000/svg"
-    }, wp.element.createElement("path", {
-      fillRule: "evenodd",
-      clipRule: "evenodd",
-      d: "M5.5 12a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0ZM12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16Zm.75 4v1.5h-1.5V8h1.5Zm0 8v-5h-1.5v5h1.5Z"
-    }))
-  })));
+    className: "comet-field-tooltip",
+    ref: setContainer
+  });
 };
 
 const CONTAINER_SIZES = [{
@@ -76,7 +60,6 @@ const ContainerOnly = ({
     label: wp.element.createElement(wp.element.Fragment, null, "Container size", wp.element.createElement(FieldTooltip, {
       tooltip: 'Represents the maximum width of the content area inside the block; may appear to have no effect on smaller viewports'
     })),
-    size: '__unstable-large',
     value: attributes.size,
     options: CONTAINER_SIZES,
     onChange: newSize => setAttributes({
@@ -137,7 +120,6 @@ const ContainerAndInner = ({
     label: wp.element.createElement(wp.element.Fragment, null, "Container size", wp.element.createElement(FieldTooltip, {
       tooltip: 'Represents the maximum width of the content area inside the block; may appear to have no effect on smaller viewports'
     })),
-    size: '__unstable-large',
     value: attributes.size,
     options: options,
     onChange: updateContainerSize
@@ -145,18 +127,177 @@ const ContainerAndInner = ({
     label: wp.element.createElement(wp.element.Fragment, null, "Inner content size", wp.element.createElement(FieldTooltip, {
       tooltip: 'Optionally override the inner content\'s overall max width; may appear to have no effect on smaller viewports'
     })),
-    size: '__unstable-large',
     value: attributes.innerSize,
     options: filteredInnerOptions,
     onChange: updateinnerSize
   }));
 };
 
-/* global wp */
 const {
-  __experimentalToggleGroupControl: __experimentalToggleGroupControl$6,
-  __experimentalToggleGroupControlOption: __experimentalToggleGroupControlOption$6
+  __experimentalToggleGroupControlOption
 } = wp.components;
+function ToggleGroupOption({
+  label,
+  value,
+  showTooltip,
+  ariaLabel,
+  ...rest
+}) {
+  const ToggleGroupControlOption = __experimentalToggleGroupControlOption;
+  return wp.element.createElement(ToggleGroupControlOption, {
+    label: label,
+    value: value,
+    showTooltip: showTooltip || typeof label !== 'string',
+    "aria-label": ariaLabel,
+    ...rest
+  });
+}
+
+const {
+  __experimentalToggleGroupControl
+} = wp.components;
+function ToggleGroup({
+  label,
+  value,
+  onChange,
+  options,
+  ...rest
+}) {
+  const ToggleGroupControl = __experimentalToggleGroupControl;
+  return wp.element.createElement(ToggleGroupControl, {
+    className: "comet-toggle-group",
+    isBlock: true,
+    label: label,
+    onChange: onChange,
+    value: value,
+    ...rest
+  }, options.map(option => wp.element.createElement(ToggleGroupOption, {
+    key: option.value,
+    ...option
+  })));
+}
+
+const {
+  forwardRef: forwardRef$1,
+  cloneElement
+} = wp.element;
+
+// packages/icons/src/icon/index.ts
+/**
+* Return an SVG icon.
+*
+* @param props The component props.
+*
+* @return Icon component
+*/
+var icon_default = forwardRef$1(({
+  icon,
+  size = 24,
+  style,
+  ...props
+}, ref) => {
+  const intrinsicStyle = icon.props.style;
+  const mergedStyle = intrinsicStyle || style ? {
+    ...intrinsicStyle,
+    ...style
+  } : void 0;
+  return cloneElement(icon, {
+    width: size,
+    height: size,
+    ...props,
+    ...(mergedStyle ? {
+      style: mergedStyle
+    } : {}),
+    ref
+  });
+});
+
+function r(e){var t,f,n="";if("string"==typeof e||"number"==typeof e)n+=e;else if("object"==typeof e)if(Array.isArray(e)){var o=e.length;for(t=0;t<o;t++)e[t]&&(f=r(e[t]))&&(n&&(n+=" "),n+=f);}else for(f in e)e[f]&&(n&&(n+=" "),n+=f);return n}function clsx(){for(var e,t,f=0,n="",o=arguments.length;f<o;f++)(e=arguments[f])&&(t=r(e))&&(n&&(n+=" "),n+=t);return n}
+
+const {
+  forwardRef,
+  createElement
+} = wp.element;
+const {
+  jsx: jsx$b
+} = ReactJSXRuntime;
+
+/**
+* @param {React.ComponentPropsWithoutRef<'path'>} props
+*
+* @return {React.JSX.Element} Path component
+*/
+const Path = props => createElement("path", props);
+/**
+* @param {React.ComponentPropsWithoutRef<'rect'>} props
+*
+* @return {React.JSX.Element} Rect component
+*/
+const Rect = props => createElement("rect", props);
+const SVG = forwardRef(
+/**
+* @param {SVGProps}                          props isPressed indicates whether the SVG should appear as pressed.
+*                                                  Other props will be passed through to svg component.
+* @param {React.ForwardedRef<SVGSVGElement>} ref   The forwarded ref to the SVG element.
+*
+* @return {React.JSX.Element} Stop component
+*/
+({
+  className,
+  isPressed,
+  ...props
+}, ref) => {
+  const appliedProps = {
+    ...props,
+    className: clsx(className, {
+      "is-pressed": isPressed
+    }) || void 0,
+    "aria-hidden": true,
+    focusable: false
+  };
+  return /* @__PURE__ */jsx$b("svg", {
+    ...appliedProps,
+    ref
+  });
+});
+SVG.displayName = "SVG";
+
+const {
+  jsx: jsx$a
+} = ReactJSXRuntime;
+
+// packages/icons/src/library/grid.tsx
+var grid_default = /* @__PURE__ */jsx$a(SVG, {
+  xmlns: "http://www.w3.org/2000/svg",
+  viewBox: "0 0 24 24",
+  style: {
+    fill: "none"
+  },
+  stroke: "currentColor",
+  strokeWidth: "1.5",
+  children: /* @__PURE__ */jsx$a(Path, {
+    d: "M12 4.75H6C5.30964 4.75 4.75 5.30964 4.75 6V12M12 4.75H18C18.6904 4.75 19.25 5.30964 19.25 6V12M12 4.75V19.25M12 19.25H18C18.6904 19.25 19.25 18.6904 19.25 18V12M12 19.25H6C5.30964 19.25 4.75 18.6904 4.75 18V12M19.25 12H4.75"
+  })
+});
+
+const {
+  jsx: jsx$9
+} = ReactJSXRuntime;
+
+// packages/icons/src/library/post-list.tsx
+var post_list_default = /* @__PURE__ */jsx$9(SVG, {
+  xmlns: "http://www.w3.org/2000/svg",
+  viewBox: "0 0 24 24",
+  style: {
+    fill: "none"
+  },
+  stroke: "currentColor",
+  strokeWidth: "1.5",
+  children: /* @__PURE__ */jsx$9(Path, {
+    d: "M7 10H8.5M10 10H17M7 14H8.5M10 14H17M6 19.25H18C18.6904 19.25 19.25 18.6904 19.25 18V6C19.25 5.30964 18.6904 4.75 18 4.75H6C5.30964 4.75 4.75 5.30964 4.75 6V18C4.75 18.6904 5.30964 19.25 6 19.25Z"
+  })
+});
+
 const GroupLayout = ({
   attributes,
   setAttributes
@@ -165,55 +306,108 @@ const GroupLayout = ({
   if (!attributes?.layout) {
     return null;
   }
-  const ToggleGroupControl = __experimentalToggleGroupControl$6;
-  const ToggleGroupControlOption = __experimentalToggleGroupControlOption$6;
-  /* eslint-disable max-len */
-  return wp.element.createElement(ToggleGroupControl, {
-    className: "comet-toggle-group",
-    __next40pxDefaultSize: true,
-    isBlock: true,
+  return wp.element.createElement(ToggleGroup, {
     label: "Group layout",
     help: "Note: Items may stack on small viewports regardless of the layout selection.",
     onChange: value => setAttributes({
       layout: value
     }),
-    value: attributes.layout
-  }, wp.element.createElement(ToggleGroupControlOption
-  // @ts-expect-error TS2322: Type Element is not assignable to type string
-  , {
-    // @ts-expect-error TS2322: Type Element is not assignable to type string
-    label: wp.element.createElement("svg", {
-      viewBox: "0 0 24 24",
-      xmlns: "http://www.w3.org/2000/svg"
-    }, wp.element.createElement("path", {
-      d: "M18 5.5H6a.5.5 0 0 0-.5.5v12a.5.5 0 0 0 .5.5h12a.5.5 0 0 0 .5-.5V6a.5.5 0 0 0-.5-.5ZM6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm1 5h1.5v1.5H7V9Zm1.5 4.5H7V15h1.5v-1.5ZM10 9h7v1.5h-7V9Zm7 4.5h-7V15h7v-1.5Z"
-    })),
-    "aria-label": "List",
-    showTooltip: true,
-    value: "list"
-  }), wp.element.createElement(ToggleGroupControlOption
-  // @ts-expect-error TS2322: Type Element is not assignable to type string
-  , {
-    // @ts-expect-error TS2322: Type Element is not assignable to type string
-    label: wp.element.createElement("svg", {
-      xmlns: "http://www.w3.org/2000/svg",
-      viewBox: "0 0 24 24"
-    }, wp.element.createElement("path", {
-      d: "m3 5c0-1.10457.89543-2 2-2h13.5c1.1046 0 2 .89543 2 2v13.5c0 1.1046-.8954 2-2 2h-13.5c-1.10457 0-2-.8954-2-2zm2-.5h6v6.5h-6.5v-6c0-.27614.22386-.5.5-.5zm-.5 8v6c0 .2761.22386.5.5.5h6v-6.5zm8 0v6.5h6c.2761 0 .5-.2239.5-.5v-6zm0-8v6.5h6.5v-6c0-.27614-.2239-.5-.5-.5z",
-      fillRule: "evenodd",
-      clipRule: "evenodd"
-    })),
-    "aria-label": "Grid",
-    showTooltip: true,
-    value: "grid"
-  }));
+    value: attributes.layout,
+    options: [{
+      label: wp.element.createElement(icon_default, {
+        icon: post_list_default
+      }),
+      ariaLabel: 'List',
+      value: 'list'
+    }, {
+      label: wp.element.createElement(icon_default, {
+        icon: grid_default
+      }),
+      ariaLabel: 'Grid',
+      value: 'grid'
+    }]
+  });
 };
 
-/* global wp */
 const {
-  __experimentalToggleGroupControl: __experimentalToggleGroupControl$5,
-  __experimentalToggleGroupControlOption: __experimentalToggleGroupControlOption$5
-} = wp.components;
+  jsxs: jsxs$5,
+  jsx: jsx$8
+} = ReactJSXRuntime;
+
+// packages/icons/src/library/justify-bottom.tsx
+var justify_bottom_default = /* @__PURE__ */jsxs$5(SVG, {
+  xmlns: "http://www.w3.org/2000/svg",
+  viewBox: "0 0 24 24",
+  style: {
+    fill: "none"
+  },
+  stroke: "currentColor",
+  strokeWidth: "1.5",
+  children: [/* @__PURE__ */jsx$8(Path, {
+    d: "M4 19.25H20"
+  }), /* @__PURE__ */jsx$8(Rect, {
+    x: "9",
+    y: "4",
+    width: "6",
+    height: "11",
+    fill: "currentColor",
+    stroke: "none"
+  })]
+});
+
+const {
+  jsxs: jsxs$4,
+  jsx: jsx$7
+} = ReactJSXRuntime;
+
+// packages/icons/src/library/justify-center-vertical.tsx
+var justify_center_vertical_default = /* @__PURE__ */jsxs$4(SVG, {
+  xmlns: "http://www.w3.org/2000/svg",
+  viewBox: "0 0 24 24",
+  style: {
+    fill: "none"
+  },
+  stroke: "currentColor",
+  strokeWidth: "1.5",
+  children: [/* @__PURE__ */jsx$7(Path, {
+    d: "M4 12H20"
+  }), /* @__PURE__ */jsx$7(Rect, {
+    x: "9",
+    y: "4",
+    width: "6",
+    height: "16",
+    fill: "currentColor",
+    stroke: "none"
+  })]
+});
+
+const {
+  jsxs: jsxs$3,
+  jsx: jsx$6
+} = ReactJSXRuntime;
+
+// packages/icons/src/library/justify-top.tsx
+var justify_top_default = /* @__PURE__ */jsxs$3(SVG, {
+  xmlns: "http://www.w3.org/2000/svg",
+  viewBox: "0 0 24 24",
+  style: {
+    fill: "none"
+  },
+  stroke: "currentColor",
+  strokeWidth: "1.5",
+  children: [/* @__PURE__ */jsx$6(Rect, {
+    x: "9",
+    y: "9",
+    width: "6",
+    height: "11",
+    fill: "currentColor",
+    stroke: "none"
+  }), /* @__PURE__ */jsx$6(Path, {
+    d: "M4 4.75H20"
+  })]
+});
+
+/* global wp */
 const VerticalAlignment = ({
   attributes,
   setAttributes
@@ -226,64 +420,113 @@ const VerticalAlignment = ({
   if (attributes?.layout) {
     return null;
   }
-  const ToggleGroupControl = __experimentalToggleGroupControl$5;
-  const ToggleGroupControlOption = __experimentalToggleGroupControlOption$5;
-  return wp.element.createElement(ToggleGroupControl, {
-    className: "comet-toggle-group",
-    __next40pxDefaultSize: true,
-    isBlock: true,
+  return wp.element.createElement(ToggleGroup, {
     label: "Vertical alignment",
     onChange: value => setAttributes({
       vAlign: value
     }),
-    value: attributes.vAlign
-  }, wp.element.createElement(ToggleGroupControlOption
-  // @ts-expect-error TS2322: Type Element is not assignable to type string
-  , {
-    // @ts-expect-error TS2322: Type Element is not assignable to type string
-    label: wp.element.createElement("svg", {
-      xmlns: "http://www.w3.org/2000/svg",
-      viewBox: "0 0 24 24"
-    }, wp.element.createElement("path", {
-      d: "M9 20h6V9H9v11zM4 4v1.5h16V4H4z"
-    })),
-    "aria-label": "Start",
-    showTooltip: true,
-    value: "start"
-  }), wp.element.createElement(ToggleGroupControlOption
-  // @ts-expect-error TS2322: Type Element is not assignable to type string
-  , {
-    // @ts-expect-error TS2322: Type Element is not assignable to type string
-    label: wp.element.createElement("svg", {
-      xmlns: "http://www.w3.org/2000/svg",
-      viewBox: "0 0 24 24"
-    }, wp.element.createElement("path", {
-      d: "M20 11h-5V4H9v7H4v1.5h5V20h6v-7.5h5z"
-    })),
-    "aria-label": "Middle",
-    showTooltip: true,
-    value: "center"
-  }), wp.element.createElement(ToggleGroupControlOption
-  // @ts-expect-error TS2322: Type Element is not assignable to type string
-  , {
-    // @ts-expect-error TS2322: Type Element is not assignable to type string
-    label: wp.element.createElement("svg", {
-      xmlns: "http://www.w3.org/2000/svg",
-      viewBox: "0 0 24 24"
-    }, wp.element.createElement("path", {
-      d: "M15 4H9v11h6V4zM4 18.5V20h16v-1.5H4z"
-    })),
-    "aria-label": "End",
-    showTooltip: true,
-    value: "end"
-  }));
+    value: attributes.vAlign,
+    options: [{
+      label: wp.element.createElement(icon_default, {
+        icon: justify_top_default
+      }),
+      value: 'start',
+      ariaLabel: 'Top'
+    }, {
+      label: wp.element.createElement(icon_default, {
+        icon: justify_center_vertical_default
+      }),
+      value: 'center',
+      ariaLabel: 'Middle'
+    }, {
+      label: wp.element.createElement(icon_default, {
+        icon: justify_bottom_default
+      }),
+      value: 'end',
+      ariaLabel: 'Bottom'
+    }]
+  });
 };
 
-/* global wp */
 const {
-  __experimentalToggleGroupControl: __experimentalToggleGroupControl$4,
-  __experimentalToggleGroupControlOption: __experimentalToggleGroupControlOption$4
-} = wp.components;
+  jsxs: jsxs$2,
+  jsx: jsx$5
+} = ReactJSXRuntime;
+
+// packages/icons/src/library/justify-center.tsx
+var justify_center_default = /* @__PURE__ */jsxs$2(SVG, {
+  xmlns: "http://www.w3.org/2000/svg",
+  viewBox: "0 0 24 24",
+  style: {
+    fill: "none"
+  },
+  stroke: "currentColor",
+  strokeWidth: "1.5",
+  children: [/* @__PURE__ */jsx$5(Path, {
+    d: "M12 20V4"
+  }), /* @__PURE__ */jsx$5(Rect, {
+    x: "4",
+    y: "9",
+    width: "16",
+    height: "6",
+    fill: "currentColor",
+    stroke: "none"
+  })]
+});
+
+const {
+  jsxs: jsxs$1,
+  jsx: jsx$4
+} = ReactJSXRuntime;
+
+// packages/icons/src/library/justify-left.tsx
+var justify_left_default = /* @__PURE__ */jsxs$1(SVG, {
+  xmlns: "http://www.w3.org/2000/svg",
+  viewBox: "0 0 24 24",
+  style: {
+    fill: "none"
+  },
+  stroke: "currentColor",
+  strokeWidth: "1.5",
+  children: [/* @__PURE__ */jsx$4(Path, {
+    d: "M4.75 4V20"
+  }), /* @__PURE__ */jsx$4(Rect, {
+    x: "9",
+    y: "9",
+    width: "11",
+    height: "6",
+    fill: "currentColor",
+    stroke: "none"
+  })]
+});
+
+const {
+  jsxs,
+  jsx: jsx$3
+} = ReactJSXRuntime;
+
+// packages/icons/src/library/justify-right.tsx
+var justify_right_default = /* @__PURE__ */jsxs(SVG, {
+  xmlns: "http://www.w3.org/2000/svg",
+  viewBox: "0 0 24 24",
+  style: {
+    fill: "none"
+  },
+  stroke: "currentColor",
+  strokeWidth: "1.5",
+  children: [/* @__PURE__ */jsx$3(Rect, {
+    x: "4",
+    y: "9",
+    width: "11",
+    height: "6",
+    fill: "currentColor",
+    stroke: "none"
+  }), /* @__PURE__ */jsx$3(Path, {
+    d: "M19.25 20V4"
+  })]
+});
+
+/* global wp */
 const HorizontalAlignment = ({
   attributes,
   setAttributes
@@ -294,13 +537,7 @@ const HorizontalAlignment = ({
   if (attributes.layout && attributes.layout === 'list') {
     return null;
   }
-  const ToggleGroupControl = __experimentalToggleGroupControl$4;
-  const ToggleGroupControlOption = __experimentalToggleGroupControlOption$4;
-  return wp.element.createElement(ToggleGroupControl, {
-    className: "comet-toggle-group",
-    __next40pxDefaultSize: true,
-    isBlock: true,
-    // @ts-expect-error TS2322: Type Element is not assignable to type string
+  return wp.element.createElement(ToggleGroup, {
     label: wp.element.createElement(wp.element.Fragment, null, "Horizontal Alignment", wp.element.createElement(FieldTooltip, {
       tooltip: 'How to align the content if it does not take up the full width of the container'
     })),
@@ -308,54 +545,66 @@ const HorizontalAlignment = ({
     onChange: value => setAttributes({
       hAlign: value
     }),
-    value: attributes.hAlign
-  }, wp.element.createElement(ToggleGroupControlOption
-  // @ts-expect-error TS2322: Type Element is not assignable to type string
-  , {
-    // @ts-expect-error TS2322: Type Element is not assignable to type string
-    label: wp.element.createElement("svg", {
-      xmlns: "http://www.w3.org/2000/svg",
-      viewBox: "0 0 24 24"
-    }, wp.element.createElement("path", {
-      d: "M9 9v6h11V9H9zM4 20h1.5V4H4v16z"
-    })),
-    "aria-label": "Start",
-    showTooltip: true,
-    value: "start"
-  }), wp.element.createElement(ToggleGroupControlOption
-  // @ts-expect-error TS2322: Type Element is not assignable to type string
-  , {
-    // @ts-expect-error TS2322: Type Element is not assignable to type string
-    label: wp.element.createElement("svg", {
-      xmlns: "http://www.w3.org/2000/svg",
-      viewBox: "0 0 24 24"
-    }, wp.element.createElement("path", {
-      d: "M12.5 15v5H11v-5H4V9h7V4h1.5v5h7v6h-7Z"
-    })),
-    "aria-label": "Middle",
-    showTooltip: true,
-    value: "center"
-  }), wp.element.createElement(ToggleGroupControlOption
-  // @ts-expect-error TS2322: Type Element is not assignable to type string
-  , {
-    // @ts-expect-error TS2322: Type Element is not assignable to type string
-    label: wp.element.createElement("svg", {
-      xmlns: "http://www.w3.org/2000/svg",
-      viewBox: "0 0 24 24"
-    }, wp.element.createElement("path", {
-      d: "M4 15h11V9H4v6zM18.5 4v16H20V4h-1.5z"
-    })),
-    "aria-label": "End",
-    showTooltip: true,
-    value: "end"
-  }));
+    value: attributes.hAlign,
+    options: [{
+      label: wp.element.createElement(icon_default, {
+        icon: justify_left_default
+      }),
+      value: 'start',
+      ariaLabel: 'Left'
+    }, {
+      label: wp.element.createElement(icon_default, {
+        icon: justify_center_default
+      }),
+      value: 'center',
+      ariaLabel: 'Center'
+    }, {
+      label: wp.element.createElement(icon_default, {
+        icon: justify_right_default
+      }),
+      value: 'end',
+      ariaLabel: 'Right'
+    }]
+  });
 };
 
-/* global wp */
 const {
-  __experimentalToggleGroupControl: __experimentalToggleGroupControl$3,
-  __experimentalToggleGroupControlOption: __experimentalToggleGroupControlOption$3
-} = wp.components;
+  jsx: jsx$2
+} = ReactJSXRuntime;
+
+// packages/icons/src/library/arrow-down.tsx
+var arrow_down_default = /* @__PURE__ */jsx$2(SVG, {
+  xmlns: "http://www.w3.org/2000/svg",
+  viewBox: "0 0 24 24",
+  style: {
+    fill: "none"
+  },
+  stroke: "currentColor",
+  strokeWidth: "1.5",
+  children: /* @__PURE__ */jsx$2(Path, {
+    d: "M12 4V19M7 14L12 19L17 14"
+  })
+});
+
+const {
+  jsx: jsx$1
+} = ReactJSXRuntime;
+
+// packages/icons/src/library/arrow-right.tsx
+var arrow_right_default = /* @__PURE__ */jsx$1(SVG, {
+  xmlns: "http://www.w3.org/2000/svg",
+  viewBox: "0 0 24 24",
+  style: {
+    fill: "none"
+  },
+  stroke: "currentColor",
+  strokeWidth: "1.5",
+  children: /* @__PURE__ */jsx$1(Path, {
+    d: "M4 12L19 12M14 17L19 12L14 7"
+  })
+});
+
+/* global wp */
 const LayoutOrientation = ({
   attributes,
   setAttributes
@@ -367,44 +616,26 @@ const LayoutOrientation = ({
   if (attributes?.layout) {
     return null;
   }
-  const ToggleGroupControl = __experimentalToggleGroupControl$3;
-  const ToggleGroupControlOption = __experimentalToggleGroupControlOption$3;
-  return wp.element.createElement(ToggleGroupControl, {
-    className: "comet-toggle-group",
-    __next40pxDefaultSize: true,
-    isBlock: true,
+  return wp.element.createElement(ToggleGroup, {
     label: "Orientation",
     onChange: value => setAttributes({
       orientation: value
     }),
-    value: attributes.orientation
-  }, wp.element.createElement(ToggleGroupControlOption
-  // @ts-expect-error TS2322: Type Element is not assignable to type string
-  , {
-    // @ts-expect-error TS2322: Type Element is not assignable to type string
-    label: wp.element.createElement("svg", {
-      xmlns: "http://www.w3.org/2000/svg",
-      viewBox: "0 0 24 24"
-    }, wp.element.createElement("path", {
-      d: "m14.5 6.5-1 1 3.7 3.7H4v1.6h13.2l-3.7 3.7 1 1 5.6-5.5z"
-    })),
-    "aria-label": "Horizontal",
-    showTooltip: true,
-    value: "horizontal"
-  }), wp.element.createElement(ToggleGroupControlOption
-  // @ts-expect-error TS2322: Type Element is not assignable to type string
-  , {
-    // @ts-expect-error TS2322: Type Element is not assignable to type string
-    label: wp.element.createElement("svg", {
-      xmlns: "http://www.w3.org/2000/svg",
-      viewBox: "0 0 24 24"
-    }, wp.element.createElement("path", {
-      d: "m16.5 13.5-3.7 3.7V4h-1.5v13.2l-3.8-3.7-1 1 5.5 5.6 5.5-5.6z"
-    })),
-    "aria-label": "Vertical",
-    showTooltip: true,
-    value: "vertical"
-  }));
+    value: attributes.orientation,
+    options: [{
+      label: wp.element.createElement(icon_default, {
+        icon: arrow_right_default
+      }),
+      ariaLabel: 'Horizontal',
+      value: 'horizontal'
+    }, {
+      label: wp.element.createElement(icon_default, {
+        icon: arrow_down_default
+      }),
+      ariaLabel: 'Vertical',
+      value: 'vertical'
+    }]
+  });
 };
 
 /* global wp */
@@ -428,7 +659,6 @@ const ContentMaxWidth = ({
     label: wp.element.createElement(wp.element.Fragment, null, "Content max width", wp.element.createElement(FieldTooltip, {
       tooltip: 'The preferred width of the inner content relative to the container on viewports large enough to accommodate it; may be wider on smaller viewports'
     })),
-    __next40pxDefaultSize: true,
     initialPosition: attributes.contentMaxWidth,
     onChange: value => setAttributes({
       contentMaxWidth: value
@@ -458,7 +688,6 @@ const MaxPerRow = ({
   }
   const NumberControl = __experimentalNumberControl$1;
   return wp.element.createElement(NumberControl, {
-    __next40pxDefaultSize: true,
     label: wp.element.createElement(wp.element.Fragment, null, "Max per row", wp.element.createElement(FieldTooltip, {
       tooltip: 'The preferred number of items per row in containers wide enough to accommodate them; items may be stacked to a smaller number on smaller viewports'
     })),
@@ -493,7 +722,6 @@ const ItemCount = ({
   }
   const NumberControl = __experimentalNumberControl;
   return wp.element.createElement(NumberControl, {
-    __next40pxDefaultSize: true,
     label: wp.element.createElement(wp.element.Fragment, null, "Item count", wp.element.createElement(FieldTooltip, {
       tooltip: 'How many items to display in total, if available'
     })),
@@ -527,7 +755,6 @@ const NegativeMargins = ({
     }))
   }, wp.element.createElement(PanelRow, null, wp.element.createElement(UnitControl, {
     label: "Top",
-    __next40pxDefaultSize: true,
     max: 0,
     value: attributes.negativeTopMargin,
     onChange: value => setAttributes({
@@ -538,7 +765,6 @@ const NegativeMargins = ({
     })
   }), wp.element.createElement(UnitControl, {
     label: "Bottom",
-    __next40pxDefaultSize: true,
     max: 0,
     value: attributes.negativeBottomMargin,
     onChange: value => {
@@ -574,7 +800,6 @@ const AspectRatio = ({
   })) : 'Aspect ratio';
   return wp.element.createElement(SelectControl$3, {
     label: label,
-    size: '__unstable-large',
     value: attributes.aspectRatio?.value,
     options: options,
     onChange: newRatio => setAttributes({
@@ -586,11 +811,25 @@ function sentence_case(text) {
   return text.toLowerCase().replace(/(^\w{1})|(\s+\w{1})/g, letter => letter.toUpperCase()).replaceAll('_', ' ');
 }
 
-/* global wp */
 const {
-  __experimentalToggleGroupControl: __experimentalToggleGroupControl$2,
-  __experimentalToggleGroupControlOption: __experimentalToggleGroupControlOption$2
-} = wp.components;
+  jsx
+} = ReactJSXRuntime;
+
+// packages/icons/src/library/arrow-left.tsx
+var arrow_left_default = /* @__PURE__ */jsx(SVG, {
+  xmlns: "http://www.w3.org/2000/svg",
+  viewBox: "0 0 24 24",
+  style: {
+    fill: "none"
+  },
+  stroke: "currentColor",
+  strokeWidth: "1.5",
+  children: /* @__PURE__ */jsx(Path, {
+    d: "M20 12L5 12M10 7L5 12L10 17"
+  })
+});
+
+/* global wp */
 const LayoutOrder = ({
   attributes,
   setAttributes
@@ -607,44 +846,26 @@ const LayoutOrder = ({
   if (attributes?.orientation && attributes.orientation !== 'horizontal') {
     return null;
   }
-  const ToggleGroupControl = __experimentalToggleGroupControl$2;
-  const ToggleGroupControlOption = __experimentalToggleGroupControlOption$2;
-  return wp.element.createElement(ToggleGroupControl, {
-    className: "comet-toggle-group",
-    __next40pxDefaultSize: true,
-    isBlock: true,
+  return wp.element.createElement(ToggleGroup, {
     label: "Order",
     onChange: value => setAttributes({
       order: value
     }),
-    value: attributes.order
-  }, wp.element.createElement(ToggleGroupControlOption
-  // @ts-expect-error TS2322: Type Element is not assignable to type string
-  , {
-    // @ts-expect-error TS2322: Type Element is not assignable to type string
-    label: wp.element.createElement("svg", {
-      xmlns: "http://www.w3.org/2000/svg",
-      viewBox: "0 0 24 24"
-    }, wp.element.createElement("path", {
-      d: "m14.5 6.5-1 1 3.7 3.7H4v1.6h13.2l-3.7 3.7 1 1 5.6-5.5z"
-    })),
-    "aria-label": "L-R",
-    showTooltip: true,
-    value: "row"
-  }), wp.element.createElement(ToggleGroupControlOption
-  // @ts-expect-error TS2322: Type Element is not assignable to type string
-  , {
-    // @ts-expect-error TS2322: Type Element is not assignable to type string
-    label: wp.element.createElement("svg", {
-      xmlns: "http://www.w3.org/2000/svg",
-      viewBox: "0 0 24 24"
-    }, wp.element.createElement("path", {
-      d: "M20 11.2H6.8l3.7-3.7-1-1L3.9 12l5.6 5.5 1-1-3.7-3.7H20z"
-    })),
-    "aria-label": "R-L",
-    showTooltip: true,
-    value: "row-reverse"
-  }));
+    value: attributes.order,
+    options: [{
+      label: wp.element.createElement(icon_default, {
+        icon: arrow_right_default
+      }),
+      ariaLabel: 'Left to Right',
+      value: 'row'
+    }, {
+      label: wp.element.createElement(icon_default, {
+        icon: arrow_left_default
+      }),
+      ariaLabel: 'Right to Left',
+      value: 'row-reverse'
+    }]
+  });
 };
 
 /* global wp */
@@ -974,6 +1195,7 @@ function ColorPalettePickerInner({
     headingLevel: "3",
     colors: statusColors.length > 0 ? multiPalette : combinedBrandPalette,
     disableCustomColors: true,
+    enableAlpha: false,
     value: transformColorKeyToValue(value),
     onChange: (newValue, index, slug) => {
       if (slug) {
@@ -1138,8 +1360,7 @@ PopupMenu.Trigger = function Trigger({
     },
     "aria-expanded": renderProps.isOpen,
     ref: renderProps.ref,
-    "aria-label": ariaLabel,
-    __next40pxDefaultSize: true
+    "aria-label": ariaLabel
   }, children);
 };
 PopupMenu.Content = function Content({
@@ -1528,7 +1749,6 @@ const HtmlTag = ({
     help: wp.element.createElement(wp.element.Fragment, null, "HTML tags are used to structure content and are important for machine-readability, such as by assistive technologies and search engines.\u00A0", wp.element.createElement(ExternalLink, {
       href: 'https://developer.mozilla.org/en-US/docs/Web/HTML'
     }, "Learn more about HTML")),
-    size: '__unstable-large',
     value: attributes.tagName,
     options: options,
     onChange: value => setAttributes({
@@ -1538,10 +1758,28 @@ const HtmlTag = ({
 };
 
 const {
-  __experimentalToggleGroupControl: __experimentalToggleGroupControl$1,
-  __experimentalToggleGroupControlOption: __experimentalToggleGroupControlOption$1,
-  PanelBody: PanelBody$3,
   ToggleControl
+} = wp.components;
+function ToggleSwitch({
+  label,
+  tooltip,
+  checked = false,
+  onChange,
+  ...rest
+}) {
+  return wp.element.createElement(ToggleControl, {
+    className: "comet-toggle-switch",
+    checked: checked,
+    label: tooltip ? wp.element.createElement(wp.element.Fragment, null, wp.element.createElement("span", null, label), wp.element.createElement(FieldTooltip, {
+      tooltip: tooltip
+    })) : label,
+    onChange: onChange,
+    ...rest
+  });
+}
+
+const {
+  PanelBody: PanelBody$3
 } = wp.components;
 const {
   useState
@@ -1555,15 +1793,39 @@ const GalleryControls = ({
     return null;
   }
   const [clickBehaviour, setClickBehaviour] = useState('none');
-  const ToggleGroupControl = __experimentalToggleGroupControl$1;
-  const ToggleGroupControlOption = __experimentalToggleGroupControlOption$1;
+  const options = [{
+    label: 'None',
+    value: 'none'
+  }, {
+    label: 'Lightbox',
+    value: 'lightbox',
+    showTooltip: true,
+    ariaLabel: 'When a visitor clicks on an image, open a larger version in an overlay'
+  }, {
+    label: 'Links',
+    value: 'links',
+    showTooltip: true,
+    ariaLabel: 'When a visitor clicks on an image that has an external URL set, open that URL in a new tab'
+  }];
   return wp.element.createElement(PanelBody$3, {
     title: "Gallery options",
     initialOpen: true
-  }, wp.element.createElement(ToggleGroupControl, {
-    className: "comet-toggle-group",
-    __next40pxDefaultSize: true,
-    isBlock: true,
+  }, wp.element.createElement(ToggleSwitch, {
+    key: "captions",
+    checked: attributes.captions,
+    label: "Show image captions if available",
+    onChange: value => setAttributes({
+      captions: value
+    })
+  }), wp.element.createElement(ToggleSwitch, {
+    key: "imageCrop",
+    checked: attributes.imageCrop,
+    label: "Crop images",
+    tooltip: "If enabled, images will scale and be centered in the available space; if disabled they will be cropped to fill the space. This setting does not affect the image when open in the lightbox.",
+    onChange: value => setAttributes({
+      imageCrop: value
+    })
+  }), wp.element.createElement(ToggleGroup, {
     label: "Click behaviour",
     onChange: value => {
       setClickBehaviour(value ?? 'none');
@@ -1587,34 +1849,8 @@ const GalleryControls = ({
           });
       }
     },
-    value: clickBehaviour
-  }, wp.element.createElement(ToggleGroupControlOption, {
-    label: "None",
-    value: "none"
-  }), wp.element.createElement(ToggleGroupControlOption, {
-    label: "Lightbox",
-    value: "lightbox",
-    showTooltip: true,
-    "aria-label": 'When a visitor clicks on an image, open a larger version in an overlay'
-  }), wp.element.createElement(ToggleGroupControlOption, {
-    label: "Links",
-    value: "links",
-    showTooltip: true,
-    "aria-label": 'When a visitor clicks on an image that has an external URL set, open that URL in a new tab'
-  })), wp.element.createElement(ToggleControl, {
-    checked: attributes.captions,
-    label: "Show image captions if available",
-    onChange: value => setAttributes({
-      captions: value
-    })
-  }), wp.element.createElement(ToggleControl, {
-    checked: attributes.imageCrop,
-    label: wp.element.createElement(wp.element.Fragment, null, wp.element.createElement("span", null, "Crop images"), wp.element.createElement(FieldTooltip, {
-      tooltip: 'If enabled, images will scale and be centered in the available space; if disabled they will be cropped to fill the space. This setting does not affect the image when open in the lightbox.'
-    })),
-    onChange: value => setAttributes({
-      imageCrop: value
-    })
+    value: clickBehaviour,
+    options: options
   }));
 };
 
@@ -1632,7 +1868,6 @@ const BackgroundOpacity = ({
   }
   const defaultValue = comet?.defaults?.[name.replace('comet/', '')]?.backgroundOpacity ?? wp?.data?.select('core/blocks')?.getBlockType(name)?.attributes?.backgroundOpacity?.default ?? 0;
   return wp.element.createElement(RangeControl, {
-    __next40pxDefaultSize: true,
     initialPosition: attributes.backgroundOpacity ?? defaultValue,
     onChange: value => setAttributes({
       backgroundOpacity: value
@@ -1640,7 +1875,7 @@ const BackgroundOpacity = ({
     label: "Background opacity",
     max: 100,
     min: 0,
-    allowReset: true,
+    allowReset: false,
     resetFallbackValue: defaultValue
   });
 };
@@ -1664,7 +1899,6 @@ const BackgroundType = ({
   }];
   return wp.element.createElement(SelectControl$1, {
     label: "Background type",
-    size: '__unstable-large',
     value: attributes.backgroundType,
     options: options,
     onChange: newType => setAttributes({
@@ -1694,10 +1928,6 @@ const {
   PanelBody: PanelBody$1
 } = wp.components;
 const {
-  __experimentalToggleGroupControl,
-  __experimentalToggleGroupControlOption
-} = wp.components;
-const {
   useCallback,
   useEffect,
   useMemo: useMemo$1
@@ -1706,8 +1936,6 @@ function ColumnLayoutControls(props) {
   if (props.name !== 'comet/columns') {
     return null;
   }
-  const ToggleGroupControl = __experimentalToggleGroupControl;
-  const ToggleGroupControlOption = __experimentalToggleGroupControlOption;
   const {
     attributes,
     setAttributes
@@ -1752,89 +1980,72 @@ function ColumnLayoutControls(props) {
     className: "comet-column-layout-controls"
   }, wp.element.createElement("div", {
     className: "comet-column-layout-controls__qty"
-  }, wp.element.createElement(ToggleGroupControl, {
-    className: "comet-toggle-group",
-    // @ts-expect-error TS2322: Type Element is not assignable to type string
+  }, wp.element.createElement(ToggleGroup, {
     label: wp.element.createElement(wp.element.Fragment, null, "Number of columns", wp.element.createElement(FieldTooltip, {
       tooltip: 'The maximum number of slots to divide the available space into'
     })),
     "aria-label": "Maximum number of columns",
-    __next40pxDefaultSize: true,
-    isBlock: true,
     value: attributes?.qty ?? columnCount ?? 2,
-    onChange: handleQtyChange
-  }, wp.element.createElement(ToggleGroupControlOption, {
-    value: 2,
-    showTooltip: true,
-    "aria-label": "Split in half (2 columns)",
-    //@ts-expect-error TS2322: Type Element is not assignable to type string
-    label: getIconForEvenLayout(2),
-    disabled: columnCount > 2
-  }), wp.element.createElement(ToggleGroupControlOption, {
-    value: 3,
-    showTooltip: true,
-    "aria-label": "Split into thirds (3 columns)",
-    //@ts-expect-error TS2322: Type Element is not assignable to type string
-    label: getIconForEvenLayout(3),
-    disabled: columnCount > 3
-  }), wp.element.createElement(ToggleGroupControlOption, {
-    value: 4,
-    showTooltip: true,
-    "aria-label": "Split into quarters (4 columns)",
-    //@ts-expect-error TS2322: Type Element is not assignable to type string
-    label: getIconForEvenLayout(4),
-    disabled: columnCount > 4
-  }))), showLayoutOptions && wp.element.createElement("div", {
+    onChange: handleQtyChange,
+    options: [{
+      value: 2,
+      ariaLabel: 'Split in half (2 columns)',
+      label: getIconForEvenLayout(2),
+      disabled: columnCount > 2
+    }, {
+      value: 3,
+      showTooltip: true,
+      ariaLabel: 'Split into thirds (3 columns)',
+      label: getIconForEvenLayout(3),
+      disabled: columnCount > 3
+    }, {
+      value: 4,
+      ariaLabel: 'Split into quarters (4 columns)',
+      label: getIconForEvenLayout(4),
+      disabled: columnCount > 4
+    }]
+  })), showLayoutOptions && wp.element.createElement("div", {
     className: "comet-column-layout-controls__layout"
-  }, wp.element.createElement(ToggleGroupControl, {
-    className: "comet-toggle-group",
-    __next40pxDefaultSize: true,
-    isBlock: true,
+  }, wp.element.createElement(ToggleGroup, {
     onChange: handleLayoutChange,
     value: attributes.columnLayout ?? 'even',
-    // @ts-expect-error TS2322: Type Element is not assignable to type string
     label: wp.element.createElement(wp.element.Fragment, null, "Layout", wp.element.createElement(FieldTooltip, {
       tooltip: 'How to distribute columns when there are fewer blocks than the number of columns selected'
     })),
     "aria-label": "Column layout",
-    help: "Note: Blocks will stack on small viewports regardless of the layout selection."
-  }, wp.element.createElement(ToggleGroupControlOption, {
-    value: "expand-last",
-    showTooltip: true,
-    "aria-label": "Expand last column",
-    // @ts-expect-error TS2322: Type Element is not assignable to type string
-    label: wp.element.createElement("svg", {
-      xmlns: "http://www.w3.org/2000/svg",
-      width: "16",
-      height: "16",
-      fill: "currentColor",
-      className: "bi bi-layout-sidebar",
-      viewBox: "0 0 16 16"
-    }, wp.element.createElement("path", {
-      d: "M0 3a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm5-1v12h9a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1zM4 2H2a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h2z"
-    }))
-  }), wp.element.createElement(ToggleGroupControlOption, {
-    value: "even",
-    showTooltip: true,
-    "aria-label": "Even columns",
-    //@ts-expect-error TS2322: Type Element is not assignable to type string
-    label: getIconForEvenLayout(attributes.qty)
-  }), wp.element.createElement(ToggleGroupControlOption, {
-    value: "expand-first",
-    showTooltip: true,
-    "aria-label": "Expand first column",
-    //@ts-expect-error TS2322: Type Element is not assignable to type string
-    label: wp.element.createElement("svg", {
-      xmlns: "http://www.w3.org/2000/svg",
-      width: "16",
-      height: "16",
-      fill: "currentColor",
-      className: "bi bi-layout-sidebar-reverse",
-      viewBox: "0 0 16 16"
-    }, wp.element.createElement("path", {
-      d: "M16 3a2 2 0 0 0-2-2H2a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2zm-5-1v12H2a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm1 0h2a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-2z"
-    }))
-  })))), columnCount !== attributes.qty && wp.element.createElement(HorizontalAlignment, {
+    help: "Note: Blocks will stack on small viewports regardless of the layout selection.",
+    options: [{
+      value: 'expand-last',
+      ariaLabel: 'Expand last column',
+      label: wp.element.createElement("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        width: "16",
+        height: "16",
+        fill: "currentColor",
+        className: "bi bi-layout-sidebar",
+        viewBox: "0 0 16 16"
+      }, wp.element.createElement("path", {
+        d: "M0 3a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm5-1v12h9a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1zM4 2H2a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h2z"
+      }))
+    }, {
+      value: 'even',
+      ariaLabel: 'Even columns',
+      label: getIconForEvenLayout(attributes.qty)
+    }, {
+      value: 'expand-first',
+      ariaLabel: 'Expand first column',
+      label: wp.element.createElement("svg", {
+        xmlns: "http://www.w3.org/2000/svg",
+        width: "16",
+        height: "16",
+        fill: "currentColor",
+        className: "bi bi-layout-sidebar-reverse",
+        viewBox: "0 0 16 16"
+      }, wp.element.createElement("path", {
+        d: "M16 3a2 2 0 0 0-2-2H2a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2zm-5-1v12H2a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm1 0h2a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-2z"
+      }))
+    }]
+  }))), columnCount !== attributes.qty && wp.element.createElement(HorizontalAlignment, {
     ...props
   }), wp.element.createElement(VerticalAlignment, {
     ...props
