@@ -10,30 +10,27 @@ class ThemeStyle {
         add_action('init', [$this, 'set_global_background'], 10);
         add_action('init', [$this, 'set_icon_prefix'], 10);
         add_action('init', [$this, 'set_component_defaults'], 5);
-		add_action('init', [$this, 'set_blade_component_paths'], 5);
+        add_action('init', [$this, 'set_blade_component_paths'], 5);
 
         // Load styles into the various required places
         add_action('wp_enqueue_scripts', [$this, 'enqueue_theme_stylesheets'], 20);
 
         // Miscellaneous
-	    add_action('init', function() {
-		    add_theme_support('title-tag');
-		    add_theme_support('post-thumbnails', array('post', 'page', 'event', 'person', 'cpt_index'));
-		    add_post_type_support('page', 'excerpt');
-	    });
+        add_action('init', function() {
+            add_theme_support('title-tag');
+            add_theme_support('post-thumbnails', array('post', 'page', 'event', 'person', 'cpt_index'));
+            add_post_type_support('page', 'excerpt');
+        });
 
         // Clear out theme.json style nodes, because whatever they are, I am not using them, and they serve only to fuck with my styling by loading unwanted default CSS
         add_filter('wp_theme_json_get_style_nodes', fn($nodes) => []);
     }
 
     public function set_colours(): void {
-        $colorNames = array_column(ThemeColor::cases(), 'value');
-        $defaults = array_reduce($colorNames, function($acc, $item) {
-            $acc[$item] = "var(--color-{$item})";
+        if (!class_exists('Doubleedesign\Comet\Core\Config')) return;
 
-            return $acc;
-        }, []);
-        $colours = apply_filters('comet_canvas_theme_colours', $defaults);
+        // Note: Values are loaded from the CSS file in the plugin index.php
+        // to ensure they're set as early as possible and don't unintentionally fall back to defaults
 
         $set1 = ['primary', 'secondary', 'accent'];
         $set2 = ['white', 'dark', 'light'];
@@ -58,23 +55,10 @@ class ThemeStyle {
             new ThemeGradient(ThemeColor::DARK, ThemeColor::WHITE),
         ));
 
-        if (class_exists('Doubleedesign\Comet\Core\Config')) {
-            Config::getInstance()->set_theme_colours($colours);
-            Config::getInstance()->maybe_add_theme_colour_pairs($maybe_pairs);
-            Config::getInstance()->set_colour_pair_overrides($pair_overrides);
-            Config::getInstance()->set_theme_gradients($gradients);
-            try {
-                Config::getInstance()->set_path_to_colours_css(get_stylesheet_directory() . '/colours.css');
-            }
-            catch (\Exception $e) {
-                if (function_exists('dump')) {
-                    dump($e);
-                }
-                else {
-                    error_log($e);
-                }
-            }
-        }
+        Config::getInstance()->set_theme_colours(apply_filters('comet_canvas_theme_colours', [])); // TODO: Need a way to exclude colours while still keeping most default config in the Config class
+        Config::getInstance()->maybe_add_theme_colour_pairs($maybe_pairs);
+        Config::getInstance()->set_colour_pair_overrides($pair_overrides);
+        Config::getInstance()->set_theme_gradients($gradients);
     }
 
     public function set_global_background(): void {
@@ -96,7 +80,7 @@ class ThemeStyle {
         $authorName = $themeData->get('Author');
         $authorUrl = $themeData->get('AuthorURI');
         $siteName = get_bloginfo('name');
-	    $startYear = apply_filters('comet_canvas_footer_copyright_start_year', date('Y'));
+        $startYear = apply_filters('comet_canvas_footer_copyright_start_year', date('Y'));
         $endYear = date('Y');
 
         // Set some defaults that require use of WordPress functions to define (thus not putting them directly in the Config class)
@@ -123,14 +107,15 @@ class ThemeStyle {
         }
     }
 
-	/**
-	 * Enable loading overrides for Blade components from the child theme's 'components' directory if it exists.
-	 * Note: Components in this directory should follow the same file/directory structure as in the Core package.
-	 * @return void
-	 */
-	public function set_blade_component_paths(): void {
-		Config::getInstance()->set_blade_component_paths([get_stylesheet_directory()]);
-	}
+    /**
+     * Enable loading overrides for Blade components from the child theme's 'components' directory if it exists.
+     * Note: Components in this directory should follow the same file/directory structure as in the Core package.
+     *
+     * @return void
+     */
+    public function set_blade_component_paths(): void {
+        Config::getInstance()->set_blade_component_paths([get_stylesheet_directory()]);
+    }
 
     public function enqueue_theme_stylesheets(): void {
         $parent = get_template_directory() . '/style.css';

@@ -38,11 +38,14 @@ add_action('plugins_loaded', function() {
     if (!class_exists('Doubleedesign\Comet\Core\Config')) {
         wp_die('<p>Comet Components Core Config class not found in Comet Components Blocks plugin. Perhaps you need to install or update Composer dependencies.</p><p>If you are working locally with symlinked packages, you might want <code>$env:COMPOSER = "composer.local.json"; composer update</code>.</p>');
     }
+
     // Ensure global config is initialized
     Doubleedesign\Comet\Core\Config::getInstance();
+    Doubleedesign\Comet\Core\Config::getInstance()->set_theme_colour_values_from_file(get_stylesheet_directory() . '/colours.css');
 });
 
-use Doubleedesign\Comet\WordPress\{AdminUI,
+use Doubleedesign\Comet\WordPress\{
+    AdminUI,
     BlockEditorConfig,
     BlockFieldHandler,
     BlockPatternHandler,
